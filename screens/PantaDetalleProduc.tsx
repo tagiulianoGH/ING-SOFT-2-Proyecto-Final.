@@ -1,4 +1,4 @@
-// screens/PantallaDetalleProducto.tsx
+// screens/PantaDetalleProduc.tsx
 
 import React, { useState } from 'react';
 import {
@@ -10,55 +10,58 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import {
-  obtenerProductoPorId,
-  eliminarProducto,
-  Producto,
+  obtenerProducPorId,
+  eliminarProduc,
+  Produc,
 } from '../services/api';
-import DetalleProducto from '../components/detalle_producto';
+import DatosProduc from '../components/datosProduc';
 
 /**
- * Componente: DetalleProducto
+ * PantaDetalleProduc
  * 
- * Este componente muestra todos los detalles de un producto individual.
- * Se usa en la pantalla de detalle (PantallaDetalleProducto).
+ * Vista dedicada a exhibir la información completa de un item específico.
+ * Permite realizar acciones de modificación y eliminación sobre el item seleccionado.
  * 
- * Props (parámetros que recibe):
- * - producto: objeto del tipo Producto (contiene toda la info del producto)
- * - onEditar: función que se ejecuta al presionar "Editar"
- * - onEliminar: función que se ejecuta al presionar "Eliminar"
- * 
+ * Características:
+ * - Carga dinámica de datos al recibir el foco
+ * - Manejo de estados de carga y errores
+ * - Confirmación visual tras operaciones exitosas
+ * - Navegación hacia la vista de edición
  */
-
-export default function PantallaDetalleProducto({ route, navigation }: any) {
+export default function PantaDetalleProduc({ route, navigation }: any) {
   const { id } = route.params;
-  const [producto, setProducto] = useState<Producto | null>(null);
+  const [produc, setProduc] = useState<Produc | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mostrarPopup, setMostrarPopup] = useState(false);
 
+  /**
+   * Efecto que se ejecuta cuando la pantalla recibe el foco.
+   * Obtiene los datos del item desde la API utilizando su identificador.
+   */
   useFocusEffect(
     React.useCallback(() => {
       setCargando(true);
-      obtenerProductoPorId(id)
+      obtenerProducPorId(id)
         .then((data) => {
-          setProducto(data);
+          setProduc(data);
           setError(null);
         })
         .catch(() => {
           setError('No se pudo cargar el producto.');
-          setProducto(null);
+          setProduc(null);
         })
         .finally(() => setCargando(false));
     }, [id])
   );
- /**
-   * Función: manejarEliminar()
-   * 
-   * Llama a la API para eliminar el producto seleccionado.
-   * Luego muestra un popup de confirmación y vuelve atrás.
+
+  /**
+   * Procesa la eliminación del item actual.
+   * Realiza la petición HTTP de eliminación y muestra una confirmación visual.
+   * Navega automáticamente hacia atrás tras una operación exitosa.
    */
   const manejarEliminar = () => {
-    eliminarProducto(id)
+    eliminarProduc(id)
       .then(() => {
         setMostrarPopup(true);
         setTimeout(() => {
@@ -71,6 +74,9 @@ export default function PantallaDetalleProducto({ route, navigation }: any) {
       });
   };
 
+  /**
+   * Vista de carga mientras se obtienen los datos del servidor.
+   */
   if (cargando) {
     return (
       <View style={styles.centered}>
@@ -80,7 +86,10 @@ export default function PantallaDetalleProducto({ route, navigation }: any) {
     );
   }
 
-  if (error || !producto) {
+  /**
+   * Vista de error cuando no se puede cargar el item o no existe.
+   */
+  if (error || !produc) {
     return (
       <View style={styles.centered}>
         <Text style={styles.error}>{error || 'Producto no encontrado.'}</Text>
@@ -90,10 +99,10 @@ export default function PantallaDetalleProducto({ route, navigation }: any) {
 
   return (
     <View style={styles.container}>
-      <DetalleProducto
-        producto={producto}
+      <DatosProduc
+        produc={produc}
         onEditar={() =>
-          navigation.navigate('PantallaEditarProducto', { producto })
+          navigation.navigate('PantaEditarProduc', { produc })
         }
         onEliminar={manejarEliminar}
       />
@@ -154,3 +163,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Georgia',
   },
 });
+

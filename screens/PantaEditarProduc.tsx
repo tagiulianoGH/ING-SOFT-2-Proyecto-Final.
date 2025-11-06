@@ -1,4 +1,4 @@
-// screens/PantallaEditarProducto.tsx
+// screens/PantaEditarProduc.tsx
 
 import React, { useState } from 'react';
 import {
@@ -8,29 +8,34 @@ import {
   Modal,
   TouchableOpacity,
 } from 'react-native';
-import { actualizarProducto, Producto } from '../services/api';
-import FormularioProducto from '../components/FormularioProducto';
+import { actualizarProduc, Produc } from '../services/api';
+import FormularioProduc from '../components/FormularioProduc';
 
 /**
- * PantallaEditarProducto
+ * PantaEditarProduc
  * 
- * Permite editar un producto existente.
+ * Interfaz para modificar la información de un item existente.
+ * Pre-carga los datos actuales del item en el formulario para su edición.
  * 
- * Usa el mismo <FormularioProducto /> pero con datos iniciales.
- * Al guardar, muestra un popup de confirmación.
+ * Características principales:
+ * - Carga automática de datos existentes
+ * - Validación de campos antes de guardar
+ * - Confirmación visual de cambios exitosos
+ * - Navegación automática tras guardar
  */
-export default function PantallaEditarProducto({ route, navigation }: any) {
-  const { producto } = route.params;
+export default function PantaEditarProduc({ route, navigation }: any) {
+  const { produc } = route.params;
   const [mostrarPopup, setMostrarPopup] = useState(false);
 
-/**
-   * Función: manejarActualizar()
+  /**
+   * Procesa la actualización de los datos del item.
+   * Envía los cambios al servidor y muestra una confirmación visual.
+   * Regresa a la vista anterior después de un breve delay.
    * 
-   * Llama a la API para actualizar el producto con los nuevos datos.
-   * Luego muestra un popup y vuelve a la lista.
+   * @param datosActualizados - Objeto con los nuevos valores a guardar
    */
-  const manejarActualizar = (datosActualizados: Producto) => {
-    actualizarProducto(producto.id!, datosActualizados)
+  const manejarActualizar = (datosActualizados: Produc) => {
+    actualizarProduc(produc.id!, datosActualizados)
       .then(() => {
         setMostrarPopup(true);
         setTimeout(() => {
@@ -46,8 +51,8 @@ export default function PantallaEditarProducto({ route, navigation }: any) {
   return (
     <View style={styles.container}>
       <Text style={styles.header}>Editar producto</Text>
-      <FormularioProducto
-        inicial={producto}
+      <FormularioProduc
+        inicial={produc}
         onEnviar={manejarActualizar}
         textoBoton="Guardar cambios"
       />
@@ -97,3 +102,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Georgia',
   },
 });
+

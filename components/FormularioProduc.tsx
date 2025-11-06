@@ -1,42 +1,62 @@
-
+// components/FormularioProduc.tsx
 
 import React, { useState } from 'react';
 import { View, TextInput, Button, StyleSheet, Text, ScrollView, Alert, TouchableOpacity } from 'react-native';
-import { Producto } from '../services/api';
+import { Produc } from '../services/api';
 
 interface Props {
-  inicial?: Producto;
-  onEnviar: (producto: Producto) => void;
+  inicial?: Produc;
+  onEnviar: (produc: Produc) => void;
   textoBoton: string;
 }
 
 /**
- * Componente: FormularioProducto
+ * FormularioProduc
  * 
- * Este componente muestra un formulario reutilizable para **crear o editar**
- * productos. Se usa tanto en la pantalla de creación como en la de edición.
+ * Componente reutilizable que proporciona una interfaz de entrada de datos
+ * para la creación y modificación de items. Incluye validación en tiempo real
+ * y manejo de errores por campo.
  * 
- * Props:
- * - inicial: producto inicial (si se está editando)
- * - onEnviar: función que se ejecuta al enviar el formulario
- * - textoBoton: texto del botón principal (“Crear” o “Guardar cambios”)
+ * Campos del formulario:
+ * - Título: Nombre del item (requerido)
+ * - Descripción: Información detallada (requerida)
+ * - Precio: Valor numérico mayor a cero (requerido)
+ * - Imagen: URL de la imagen (requerida)
+ * 
+ * Validaciones implementadas:
+ * - Verificación de campos obligatorios
+ * - Validación de precio positivo
+ * - Mensajes de error contextuales
+ * 
+ * @param inicial - Datos pre-existentes para modo edición (opcional)
+ * @param onEnviar - Función callback que recibe los datos validados
+ * @param textoBoton - Etiqueta personalizable del botón de acción
  */
-export default function FormularioProducto({ inicial, onEnviar, textoBoton }: Props) {
-  const [formulario, setFormulario] = useState<Producto>(
+export default function FormularioProduc({ inicial, onEnviar, textoBoton }: Props) {
+  /**
+   * Estado que almacena los valores actuales del formulario.
+   * Se inicializa con los datos proporcionados o valores vacíos por defecto.
+   */
+  const [formulario, setFormulario] = useState<Produc>(
     inicial || { title: '', description: '', price: 0, category: '', image: '' }
   );
 
+  /**
+   * Estado que gestiona los mensajes de error por cada campo.
+   * Se actualiza durante el proceso de validación.
+   */
   const [errores, setErrores] = useState({
     title: '',
     description: '',
     price: '',
     image: '',
   });
- /**
-   * Función: validar()
+
+  /**
+   * Ejecuta la validación de todos los campos del formulario.
+   * Verifica que cada campo cumpla con sus requisitos específicos.
    * 
-   * Verifica que todos los campos del formulario tengan valores válidos.
-   * Si falta algo, muestra el error debajo del campo.
+   * @returns true si todos los campos son válidos, false en caso contrario
    */
   const validar = () => {
     const nuevosErrores = {
@@ -49,21 +69,22 @@ export default function FormularioProducto({ inicial, onEnviar, textoBoton }: Pr
     setErrores(nuevosErrores);
     return Object.values(nuevosErrores).every((e) => e === '');
   };
-/**
-   * Función: manejarCambio()
+
+  /**
+   * Actualiza el valor de un campo específico en el estado del formulario.
+   * Maneja la conversión de tipos para campos numéricos.
    * 
-   * Actualiza el valor del campo correspondiente en el formulario.
-   * Si el campo es "price", convierte el texto a número.
+   * @param campo - Nombre del campo a actualizar
+   * @param valor - Nuevo valor a asignar (como string)
    */
-  const manejarCambio = (campo: keyof Producto, valor: string) => {
+  const manejarCambio = (campo: keyof Produc, valor: string) => {
     setFormulario({ ...formulario, [campo]: campo === 'price' ? parseFloat(valor) || 0 : valor });
   };
 
   /**
-   * Función: manejarSubmit()
-   * 
-   * Se ejecuta al presionar el botón principal.
-   * Si las validaciones pasan, llama a `onEnviar(formulario)`.
+   * Gestiona el envío del formulario.
+   * Ejecuta la validación y, si es exitosa, invoca la función callback.
+   * Muestra una alerta si la validación falla.
    */
   const manejarSubmit = () => {
     if (validar()) {
@@ -177,3 +198,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Georgia',
   },
 });
+

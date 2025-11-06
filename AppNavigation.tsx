@@ -3,24 +3,39 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import PantallaListaProductos from './screens/PantallaListaProductos';
-import PantallaDetalleProducto from './screens/PantallaDetalleProducto';
-import PantallaCrearProducto from './screens/PantallaCrearProducto';
-import PantallaEditarProducto from './screens/PantallaEditarProducto';
+import PantaListaProduc from './screens/PantaListaProduc';
+import PantaDetalleProduc from './screens/PantaDetalleProduc';
+import PantaCrearProduc from './screens/PantaCrearProduc';
+import PantaEditarProduc from './screens/PantaEditarProduc';
 
 
 const Stack = createNativeStackNavigator();
 
 /**
- * Configura la navegación entre pantallas usando Stack Navigator.
+ * AppNavigation
+ * 
+ * Componente raíz que configura y gestiona la navegación de la aplicación.
+ * Utiliza React Navigation con Stack Navigator para manejar la transición
+ * entre diferentes vistas de la aplicación.
+ * 
+ * Estructura de navegación:
+ * - PantaListaProduc: Vista inicial que muestra el catálogo completo
+ * - PantaDetalleProduc: Vista de detalles de un item específico
+ * - PantaCrearProduc: Vista para registrar nuevos items
+ * - PantaEditarProduc: Vista para modificar items existentes
+ * 
+ * Configuración:
+ * - Ruta inicial: PantaListaProduc
+ * - Estilos personalizados en los encabezados
+ * - Navegación tipo stack (pila)
  */
 export default function AppNavigation() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="PantallaListaProductos">
+      <Stack.Navigator initialRouteName="PantaListaProduc">
         <Stack.Screen
-          name="PantallaListaProductos"
-          component={PantallaListaProductos}
+          name="PantaListaProduc"
+          component={PantaListaProduc}
           options={{ 
             title: 'Lista de productos',
             headerTitleStyle: {
@@ -34,8 +49,8 @@ export default function AppNavigation() {
           }}
         />
         <Stack.Screen
-          name="PantallaDetalleProducto"
-          component={PantallaDetalleProducto}
+          name="PantaDetalleProduc"
+          component={PantaDetalleProduc}
           options={{ 
             title: 'Detalle del producto',
             headerTitleStyle: {
@@ -44,8 +59,8 @@ export default function AppNavigation() {
           }}
         />
         <Stack.Screen
-          name="PantallaCrearProducto"
-          component={PantallaCrearProducto}
+          name="PantaCrearProduc"
+          component={PantaCrearProduc}
           options={{ 
             title: 'Crear producto',
             headerTitleStyle: {
@@ -54,8 +69,8 @@ export default function AppNavigation() {
           }}
         />
         <Stack.Screen
-          name="PantallaEditarProducto"
-          component={PantallaEditarProducto}
+          name="PantaEditarProduc"
+          component={PantaEditarProduc}
           options={{ 
             title: 'Editar producto',
             headerTitleStyle: {

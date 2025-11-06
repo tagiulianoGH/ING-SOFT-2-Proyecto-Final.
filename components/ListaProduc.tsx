@@ -1,4 +1,4 @@
-// components/ListaProductos.tsx
+// components/ListaProduc.tsx
 
 import React from 'react';
 import {
@@ -9,20 +9,32 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-import { Producto } from '../services/api';
+import { Produc } from '../services/api';
 
 interface Props {
-  productos: Producto[];
+  producs: Produc[];
   onSeleccionar: (id: number) => void;
 }
 
 /**
- * Muestra los productos en una lista de cuadros modernos, uno por fila.
+ * ListaProduc
+ * 
+ * Componente de presentación que renderiza una colección de items en formato de lista.
+ * Cada elemento se muestra como una tarjeta interactiva con imagen, título, descripción y precio.
+ * 
+ * Características de diseño:
+ * - Layout horizontal con imagen a la izquierda
+ * - Información textual a la derecha
+ * - Efectos visuales de elevación y sombras
+ * - Interacción táctil para selección
+ * 
+ * @param producs - Array con los items a mostrar
+ * @param onSeleccionar - Callback que se ejecuta al tocar un item
  */
-export default function ListaProductos({ productos, onSeleccionar }: Props) {
+export default function ListaProduc({ producs, onSeleccionar }: Props) {
   return (
     <FlatList
-      data={productos}
+      data={producs}
       keyExtractor={(item) => item.id!.toString()}
       contentContainerStyle={styles.lista}
       renderItem={({ item }) => (
@@ -90,3 +102,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Georgia',
   },
 });
+

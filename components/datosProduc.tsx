@@ -1,30 +1,40 @@
+// components/datosProduc.tsx
+
 import React from 'react';
 import { View, Text, Image, Button, StyleSheet } from 'react-native';
-import { Producto } from '../services/api';
+import { Produc } from '../services/api';
 
 interface Props {
-  producto: Producto;
+  produc: Produc;
   onEditar: () => void;
   onEliminar: () => void;
 }
 
 /**
- * Componente: DetalleProducto
+ * DatosProduc
  * 
- * Este componente se encarga de mostrar la información completa de un producto
- * seleccionado. Muestra su imagen, título, descripción, precio y dos botones:
- * uno para editarlo y otro para eliminarlo.
+ * Componente de presentación que exhibe la información completa de un item individual.
+ * Muestra todos los detalles relevantes incluyendo imagen, título, descripción y precio.
+ * Proporciona controles de acción para modificar o eliminar el item.
  * 
- * Props:
- * - producto: objeto del tipo Producto (viene de la API)
+ * Estructura visual:
+ * - Imagen principal centrada
+ * - Título destacado
+ * - Descripción completa
+ * - Precio formateado
+ * - Botones de acción (Editar y Eliminar)
+ * 
+ * @param produc - Objeto con toda la información del item a mostrar
+ * @param onEditar - Función que se ejecuta al presionar el botón de edición
+ * @param onEliminar - Función que se ejecuta al presionar el botón de eliminación
  */
-export default function DetalleProducto({ producto, onEditar, onEliminar }: Props) {
+export default function DatosProduc({ produc, onEditar, onEliminar }: Props) {
   return (
     <View style={styles.container}>
-      <Image source={{ uri: producto.image }} style={styles.image} />
-      <Text style={styles.title}>{producto.title}</Text>
-      <Text style={styles.description}>{producto.description}</Text>
-      <Text style={styles.price}>${producto.price}</Text>
+      <Image source={{ uri: produc.image }} style={styles.image} />
+      <Text style={styles.title}>{produc.title}</Text>
+      <Text style={styles.description}>{produc.description}</Text>
+      <Text style={styles.price}>${produc.price}</Text>
       <View style={styles.button}>
         <Button title="Editar" onPress={onEditar} />
       </View>
@@ -73,3 +83,4 @@ const styles = StyleSheet.create({
     width: '80%',
   },
 });
+
